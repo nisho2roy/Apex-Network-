@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>APEX Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head><body>
+<main id="auth" class="wrap narrow">
+  <h1 class="logo">APEX<span>Network</span></h1>
+  <div class="tabs" id="authTabs"><button class="on" data-m="login">Log in</button><button data-m="signup">Sign up</button></div>
+  <form id="authForm" class="card">
+    <label class="su">Username<input name="username" autocomplete="username" maxlength="20"></label>
+    <label class="su">Email<input name="email" type="email" autocomplete="email"></label>
+    <label class="li">Username or email<input name="id" autocomplete="username"></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8"></label>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="btn" id="authBtn">Log in</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="top"><h1 class="logo sm">APEX<span>Network</span></h1><button class="ghost" id="logout">Log out</button></header>
+  <main class="wrap">
+    <section id="v-mine" class="view">
+      <div class="dial card">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="88"/><circle id="ring" cx="100" cy="100" r="88"/></svg>
+        <div class="mid"><small>Mined this cycle</small><b id="accrued">0.000000</b><small id="clock">Ready to start</small></div>
+      </div>
+      <button class="btn big" id="mineBtn">Start mining</button>
+      <p class="muted center" id="mineNote"></p>
+    </section>
+
+    <section id="v-wallet" class="view" hidden>
+      <div class="card bal"><small>Balance</small><b id="bal">0</b><span>APEX</span></div>
+      <form id="sendForm" class="card"><h2>Send to a member</h2>
+        <label>Username<input name="to" maxlength="20"></label>
+        <label>Amount<input name="amount" type="number" step="0.000001" min="0"></label>
+        <button class="btn">Send</button></form>
+      <form id="wdForm" class="card"><h2>Withdraw to Solana</h2>
+        <p class="muted" id="wdWallet"></p>
+        <label>Amount<input name="amount" type="number" step="0.000001" min="0"></label>
+        <button class="btn">Withdraw</button></form>
+      <div class="card"><h2>History</h2><ul id="hist" class="list"></ul></div>
+      <p class="msg" id="walletMsg" role="status"></p>
+    </section>
+
+    <section id="v-profile" class="view" hidden>
+      <form id="profForm" class="card"><h2>Profile</h2>
+        <label>Display name<input name="displayName" maxlength="30"></label>
+        <label>Solana wallet address<input name="wallet" maxlength="60" placeholder="Your receiving address"></label>
+        <p class="muted">Token mint: <span id="mintAddr" class="wrapword"></span></p>
+        <button class="btn">Save profile</button><p class="msg" id="profMsg" role="status"></p></form>
+      <form id="taskForm" class="card"><h2>Tasks</h2>
+        <div class="row"><input name="title" placeholder="New task" maxlength="80"><input name="tag" placeholder="tag" maxlength="15" class="tagin"></div>
+        <button class="btn">Add task</button>
+        <ul id="tasks" class="list"></ul></form>
+    </section>
+  </main>
+  <nav class="bar" id="nav"><button class="on" data-v="mine">Mine</button><button data-v="wallet">Wallet</button><button data-v="profile">Profile</button></nav>
+</div>
+<script src="/app.js"></script></body></html>
